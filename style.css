@@ -1,0 +1,111 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: boldFont;
+  src: url("Karla-Bold.ttf");
+}
+
+@font-face {
+  font-family: regularfont;
+  src: url("Karla-Regular.ttf");
+}
+
+body {
+  background-color: hsl(148, 38%, 91%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: regularfont;
+}
+
+.container {
+  background-color: hsl(0, 0%, 100%);
+  padding: 1.5rem 2rem;
+  border-radius: 0.5rem;
+  width: 100%;
+  max-width: 800px;
+  margin: 1.3rem 1rem;
+}
+
+h1 {
+  font-family: boldFont;
+  padding-bottom: 1.8rem;
+}
+
+.form-group {
+  color: hsl(187, 24%, 22%);
+  padding-bottom: 1.3rem;
+}
+
+.form-group > label {
+  display: block;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  outline-style: none;
+  width: 100%;
+  padding: 1rem;
+  border-radius: 5px;
+  border: 1px solid hsl(187, 24%, 22%);
+}
+
+fieldset {
+  border: none;
+  padding-bottom: 1.3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.radio-group {
+  border: 1px solid hsl(187, 24%, 22%);
+  padding: 1rem;
+  border-radius: 5px;
+  margin-top: 0.5rem;
+}
+
+.radio-group,
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.radio-group input,
+.checkbox-group input {
+  width: auto;
+  padding: 0;
+}
+
+.radio-group label,
+.checkbox-group label {
+  display: inline;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: hsl(169, 82%, 27%);
+}
+
+button {
+  width: 100%;
+  background-color: hsl(169, 82%, 27%);
+  color: white;
+  font-weight: bold;
+  padding: 1rem;
+  outline: none;
+  border-radius: 5px;
+}
