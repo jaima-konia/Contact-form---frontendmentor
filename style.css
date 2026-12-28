@@ -23,13 +23,33 @@ body {
   font-family: regularfont;
 }
 
+.alert {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: hsl(187, 24%, 22%);
+  color: hsl(186, 15%, 59%);
+  padding: 1.8rem 1.6rem;
+  margin: 1rem;
+  border-radius: 1.2rem;
+  z-index: 1000;
+}
+.alert strong {
+  color: hsl(0, 0%, 100%);
+}
+
+.alert p {
+  padding-top: 1rem;
+}
+
 .container {
   background-color: hsl(0, 0%, 100%);
   padding: 1.5rem 2rem;
   border-radius: 0.5rem;
   width: 100%;
   max-width: 800px;
-  margin: 1.3rem 1rem;
+  margin: 1.3rem 1.2rem;
 }
 
 h1 {
@@ -59,7 +79,17 @@ textarea {
   width: 100%;
   padding: 1rem;
   border-radius: 5px;
-  border: 1px solid hsl(187, 24%, 22%);
+  border: 1.5px solid hsl(187, 24%, 22%);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: hsl(169, 82%, 27%);
+}
+
+.required {
+  color: hsl(169, 82%, 27%);
 }
 
 fieldset {
@@ -71,10 +101,11 @@ fieldset {
 }
 
 .radio-group {
-  border: 1px solid hsl(187, 24%, 22%);
+  border: 1.5px solid hsl(187, 24%, 22%);
   padding: 1rem;
   border-radius: 5px;
   margin-top: 0.5rem;
+  cursor: pointer;
 }
 
 .radio-group,
@@ -82,12 +113,18 @@ fieldset {
   display: flex;
   align-items: center;
   gap: 0.7rem;
+  flex-wrap: wrap;
 }
 
 .radio-group input,
 .checkbox-group input {
   width: auto;
   padding: 0;
+}
+
+.radio-group:has(input:checked) {
+  background-color: hsl(148, 38%, 91%);
+  border-color: hsl(169, 82%, 27%);
 }
 
 .radio-group label,
@@ -108,4 +145,46 @@ button {
   padding: 1rem;
   outline: none;
   border-radius: 5px;
+}
+
+.form-group.error input,
+.form-group.error textarea {
+  border-color: hsl(0, 66%, 54%);
+}
+
+.form-group.success input,
+.form-group.success textarea {
+  border-color: hsl(169, 82%, 27%);
+}
+
+textarea {
+  resize: none;
+  max-width: 100%;
+}
+
+small {
+  visibility: hidden;
+  color: hsl(0, 66%, 54%);
+  left: 0;
+  font-size: 0.85rem;
+  flex-basis: 100%;
+}
+
+.form-group.error small {
+  visibility: visible;
+  display: block;
+}
+
+.form-group.success {
+  border-color: hsl(169, 82%, 27%);
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  fieldset {
+    grid-template-columns: 1fr;
+  }
 }
